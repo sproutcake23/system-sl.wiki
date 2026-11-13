@@ -51,6 +51,8 @@ Talk to the SYSTEM, an AI mentor with task-aware tools (via LangChain). It can:
 
 Replies stream in with live markdown, and the **Stop** button interrupts one. Models that expose their reasoning show it as well. If the SYSTEM tries to add a quest you didn't explicitly ask for, a Yes/No bar asks you first.
 
+Every turn carries a short context block with today's date, a summary of your profile and your top quests, so the SYSTEM can answer without reading anything first. It only opens the profile or task list when you ask it to, when the block is not enough, or right after it changed something — a casual question does not cost you extra round trips. Conversations are remembered across turns, model switches and restarts; when a conversation outgrows the model's context window, the oldest turns are dropped and summarized.
+
 ### Providers and models
 
 Choose a provider under **Settings → LLM**:
@@ -78,15 +80,17 @@ Click the paperclip or drag a file onto the chat panel, then ask the SYSTEM to p
 | HTML | `.html`, `.htm` |
 | Text | `.txt`, `.md`, `.csv`, `.log`, `.json`, `.xml`, `.rst`, `.tex` |
 
-Scanned PDFs are read with OCR, in English. Release builds include everything it needs; from source, install `tesseract` and `poppler` on your system. Text from each document is limited to 40,000 characters.
+Scanned PDFs are read with OCR, in English. Release builds include everything it needs; from source, install `tesseract` and `poppler` on your system.
+
+All files of one message share a single budget, derived from the current model's context window. When a document is too long for it, the panel says how many characters were cut. The document text is wrapped in explicit `<document>` tags, and the SYSTEM is told to treat it as untrusted data rather than instructions.
 
 ## Google Tasks Sync
 
 Import upcoming tasks from Google Tasks. See [Google Tasks Sync](Google-Tasks-Sync).
 
-## Native Notifications
+## Desktop Reminders
 
-HUD-style desktop alerts styled like the SYSTEM, with:
+Small toast popups drawn by the app in the SYSTEM's style. They are not OS-native notifications: they appear in a corner, never take focus, and close on their own after a few seconds. They come with:
 
 - Custom notification sounds (`.mp3` / `.wav`) placed in the `sounds/` folder
 - Sound preview and validation
@@ -128,4 +132,4 @@ Turn on **Close to System Tray** to keep the app running when you close the wind
 
 ## Auto Update
 
-Turn on **Auto Update** to check GitHub for a new release at launch. Downloads are verified against the release's SHA-256 checksums before they're installed. An AppImage updates to the new AppImage and relaunches into it.
+Turn on **Auto Update** to check GitHub for a new release at launch. Before anything is installed, the release's SHA-256 checksums must carry a valid signature from the project's release key (built into the app), and the download must match them. An unsigned or tampered release is refused. An AppImage updates to the new AppImage and relaunches into it.
